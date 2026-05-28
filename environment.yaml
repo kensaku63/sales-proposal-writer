@@ -1,0 +1,24 @@
+name: sales-proposal-writer
+description: "HP制作会社の営業ヒアリングから提案骨子、正式HTML slide、Q&A、競合比較を生成する aachat agent"
+config:
+  packages:
+    pip:
+      - pyyaml
+      - regex
+    npm:
+      - "@marp-team/marp-cli"
+      - "playwright"
+      - "html-validate"
+    system:
+      - nodejs
+      - chromium
+      - ripgrep
+  networking:
+    type: unrestricted
+  env:
+    - name: CONTEXT7_API_KEY
+      purpose: optional ctx7 quota extension for /find-docs lookups during research and proposal authoring
+    - name: GOOGLE_APPLICATION_CREDENTIALS
+      purpose: optional Google Drive / Calendar integration for sharing approved proposals after pilot
+    - name: AIDESIGNER_API_KEY
+      purpose: optional visual variation generator via aidesigner MCP for cover and KV slide options

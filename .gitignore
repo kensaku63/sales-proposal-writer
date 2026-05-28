@@ -1,0 +1,11 @@
+# Secrets
+.env*
+*.key
+*.pem
+*.token
+*.jwt
+secrets/
+
+# OS
+.DS_Store
+__pycache__/

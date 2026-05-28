@@ -1,0 +1,31 @@
+{
+  "_comment": "Example Claude Code hook configuration for sales-proposal-writer. Merge the 'hooks' block into your project's settings.json (or .claude/settings.json). All commands read the hook payload from stdin as JSON and use exit codes: 0=pass, 1=warn, 2=block (PreToolUse only — PostToolUse cannot block).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/secret_scanner.py"
+          },
+          {
+            "type": "command",
+            "command": "python3 .agents/hooks/placeholder_guard.py"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/slide_validator.mjs"
+          }
+        ]
+      }
+    ]
+  }
+}
